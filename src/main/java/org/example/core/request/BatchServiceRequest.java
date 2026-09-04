@@ -47,6 +47,15 @@ public class BatchServiceRequest {
                 .build();
     }
 
+    public static BatchServiceRequest buyPension() {
+        return BatchServiceRequest.builder()
+                .jobType("buyPension")
+                .source("server-batch")
+                .priority(Priority.MEDIUM)
+                .requestTime(LocalDateTime.now())
+                .build();
+    }
+
     public static BatchServiceRequest reset() {
         return BatchServiceRequest.builder()
                 .jobType("reset")
@@ -74,4 +83,3 @@ public class BatchServiceRequest {
                 .build();
     }
 }
-
