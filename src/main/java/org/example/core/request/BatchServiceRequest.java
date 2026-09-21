@@ -56,6 +56,15 @@ public class BatchServiceRequest {
                 .build();
     }
 
+    public static BatchServiceRequest checkPension() {
+        return BatchServiceRequest.builder()
+                .jobType("checkPension")
+                .source("server-batch")
+                .priority(Priority.MEDIUM)
+                .requestTime(LocalDateTime.now())
+                .build();
+    }
+
     public static BatchServiceRequest reset() {
         return BatchServiceRequest.builder()
                 .jobType("reset")
