@@ -21,6 +21,7 @@ public class BatchExecuteRequest {
     private Map<String, Object> parameters;
     private LocalDateTime requestTime;
     private String callbackUrl;       // 완료 후 콜백 URL
+    private String runKey;
 
     public static BatchExecuteRequest insHotdealJob() {
         return BatchExecuteRequest.builder()
@@ -70,6 +71,15 @@ public class BatchExecuteRequest {
     public static BatchExecuteRequest insNewsJob() {
         return BatchExecuteRequest.builder()
                 .jobType("insNewsJob")
+                .source("server-batch")
+                .priority(Priority.MEDIUM)
+                .requestTime(LocalDateTime.now())
+                .build();
+    }
+
+    public static BatchExecuteRequest insRssNewsJob() {
+        return BatchExecuteRequest.builder()
+                .jobType("insRssNewsJob")
                 .source("server-batch")
                 .priority(Priority.MEDIUM)
                 .requestTime(LocalDateTime.now())

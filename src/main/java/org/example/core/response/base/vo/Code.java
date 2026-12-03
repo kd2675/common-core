@@ -25,7 +25,9 @@ public enum Code {
     //00 default
     BAD_REQUEST(4000000, HttpStatus.BAD_REQUEST, "Err"),
     NOT_FOUND(4030000, HttpStatus.NOT_FOUND, "Err"),
+    CONFLICT(4090000, HttpStatus.CONFLICT, "Conflicting batch request"),
     INTERNAL_SERVER_ERROR(5000000, HttpStatus.INTERNAL_SERVER_ERROR, "Err"),
+    SERVICE_UNAVAILABLE(5030000, HttpStatus.SERVICE_UNAVAILABLE, "Batch temporarily unavailable"),
 
     //01 Server Config
     DATA_ACCESS_ERROR(5000101, HttpStatus.INTERNAL_SERVER_ERROR, "Data access error"),

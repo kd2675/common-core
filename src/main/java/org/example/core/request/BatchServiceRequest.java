@@ -19,6 +19,7 @@ public class BatchServiceRequest {
     private Map<String, Object> parameters;
     private LocalDateTime requestTime;
     private String callbackUrl;       // 완료 후 콜백 URL
+    private String runKey;
 
     public static BatchServiceRequest account() {
         return BatchServiceRequest.builder()
