@@ -1,0 +1,19 @@
+<included>
+    <property name="BATCH_EVENTS_FILE" value="${log.config.path}/${LOG_SERVICE}-events"/>
+    <appender name="BATCH_EVENTS" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${BATCH_EVENTS_FILE}.log</file>
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern>${SECOND_LOG_PATTERN}</pattern>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${BATCH_EVENTS_FILE}.%d{yyyy-MM-dd,UTC}_%i.log</fileNamePattern>
+            <maxFileSize>10MB</maxFileSize>
+            <maxHistory>7</maxHistory>
+            <totalSizeCap>50MB</totalSizeCap>
+        </rollingPolicy>
+    </appender>
+    <logger name="second.operations.batch" level="INFO" additivity="false">
+        <appender-ref ref="BATCH_EVENTS"/>
+    </logger>
+</included>
